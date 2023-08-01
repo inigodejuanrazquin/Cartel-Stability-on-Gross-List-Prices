@@ -21,6 +21,9 @@
         Thank you for participating in this study.
     </p>
     <p>
+        Please read the instructions carefully: the better you understand the game, the more money you will be able to make.
+    </p>
+    <p>
         Assume you are a manager or CEO of a firm. In this study you will be asked to make pricing decisions for the company you lead.  Your goal is simple: maximize the profit of your firm.
     </p>
     <p>
@@ -41,7 +44,7 @@
         As mentioned earlier, this study is divided into several short rounds. The structure of each short round is always the same:
     </p>
     <p>
-        You (your firm) will compete against another participant (their firm) in a duopoly market. There is <strong>only one buyer</strong> in this market, who seeks to purchase <strong>one single good</strong>. You will compete against the other firm in the market to sell that single good to the buyer.
+        You (your firm) will compete against another participant (their firm) in a duopoly market. There is <strong>only one buyer</strong> in this market, who seeks to purchase <strong>only one good</strong>. You will compete against the other firm in the market to sell that single good to the buyer.
     </p>
     <p>
         Assume that your firm has already produced this good, and therefore the cost of selling this good is zero. That is, if you sell this good at a price of $10, your net profit will be the following:
@@ -63,17 +66,17 @@
     </p>
     <ol type="i">
         <li>the buyer's value from the good</li>
-        <li>price offered by your firm</li>
-        <li>price offered by your competitor's firm</li>
+        <li>the price offered by your firm</li>
+        <li>the price offered by your competitor's firm</li>
     </ol>
     <p>
-        Buyer's value from the good is random, and distributed according to the discrete uniform distribution between 0 and 100. That is, buyer's value from the good can go from a minimum of 0, up to a maximum of 100, taking only whole numbers. 
+        The buyer's value from the good is random, and distributed according to the discrete uniform distribution between 0 and 160. In other words, the buyer's value from the good can go from a minimum of 0, up to a maximum of 160, taking only whole numbers. 
     </p>
     <p class="formula">
-        0, 1, 2, 3, …, 98, 99, 100. 
+        0, 1, 2, 3, …, 158, 159, 160. 
     </p>
     <p>
-        Uniform means that <strong>every number is equally likely</strong>. Each number or value has a likelihood of 1/100 or 1% of “happening”. (Technically, this probability is 1/101, because 0 is inclusive. However, for simplicity purposes, assume is 1/100, which is a good approximation).
+        Uniform means that <strong>every number is equally likely</strong>. Each number or value has a likelihood of 1/161 or 0.62% of “happening”. (Technically, this probability is 1/101, because 0 is inclusive. However, for simplicity purposes, assume is 1/100, which is a good approximation).
     </p>
 </div>
 
@@ -84,7 +87,7 @@
         Each round the value of the buyer will be "redrawn". Imagine the buyer's value each round is determined by drawing a number from a bingo ball. The bingo ball contains 101 numbers:
     </p>
     <p class="formula">
-        0, 1, 2, 3, …, 98, 99, 100. 
+        0, 1, 2, 3, …, 158, 159, 160. 
     </p>
     <p>
         In each round, we randomly draw a ball from the bingo ball, and that is the buyer's value from the good. 
@@ -104,8 +107,8 @@
         The buyer's behaviour will be programmed by the computer in this study. The buyer (i.e., the computer program) will follow a simple “heuristic rule” when making purchasing decisions.
     </p>
     <ul>
-        <li><strong>Buy</strong> the good if her value is <em>above or equal</em> to the offered price.</li>
-        <li><strong>Don't buy</strong> if her value is <em>below</em> the offered price.</li>
+        <li><strong>Buy</strong> the good if the offered price is <em>below or equal to</em> her value.</li>
+        <li><strong>Don't buy</strong> if the offered price is <em>above</em> her value.</li>
     </ul>
     <p>
         This makes intuitive sense. A buyer will only purchase a good if the satisfaction or utility derived from that good is greater than its cost/price. In this case we assume that when indifferent (value = price), the buyer will buy the good.
@@ -116,10 +119,10 @@
 
 <div class="section">
     <p class="newsection">
-        The firm's competitive environment is as follows <strong>in each round</strong>. 
+        The firm's competitive environment is as follows <strong>in each short round</strong>. 
     </p>
     <p>
-        <strong>Stage 1</strong> In stage 1, each firm will decide simultaneously on a <strong><em>list price</em></strong> for the good. Once both firms submit their price, they will be made publicly available. That is, your list price choice will be seen by both the competitor firm and the buyer. 
+        <strong>Stage 1</strong> In stage 1, both firms will decide simultaneously on a <strong><em>list price</em></strong> for the good. Once both firms submit their price, they will be made publicly available. That is, your list price choice will be seen by both the competitor firm and the buyer. 
     </p>
     <p>
         <strong>Stage 2</strong> In stage 2, the buyer will go to the firms' physical stores to engage in a face-to-face negotiation. The goal of the negotiation is to agree on a discount and a final net price. 
@@ -136,7 +139,7 @@
 
 <div class="section">
     <p class="newsection">
-        When the buyer goes to the first firm, the firm will make her a <em>take it or leave it</em> (TIOLI) offer. The firm will offer a discount off the list price, leading to a final net price. 
+        When the buyer goes to the first firm, the firm will make her a <em>take it or leave it</em> (TIOLI) offer: a discount off the list price, leading to a final net price. 
     </p>
     <p>
         The buyer will decide to either accept or reject that offer according to the simple rule:
@@ -146,13 +149,16 @@
         If value &lt; net price &rarr; reject
     </p>
     <p>
-        If the buyer accepts the offer, the transaction takes place, and the first firm will receive a profit equal to the net price. 
+        <strong>If the buyer accepts</strong> the offer, the transaction takes place, and the <em>first</em> firm will receive a profit equal to the net price. 
     </p>
     <p>
-        If the buyer rejects the offer, she will visit the store of the second firm (the one who offered the higher list price). The same thing will happen in the second firm's store. The firm will make her a <em>take it or leave it</em> (TIOLI), which the buyer can accept or reject. 
+        <strong>If the buyer rejects</strong> the offer, she will visit the store of the <em>second</em> firm (the one who offered the higher list price). The same thing will happen in the second firm's store. The firm will make her a <em>take it or leave it</em> (TIOLI), which the buyer can accept or reject. 
     </p>
     <p>
         If the buyer also rejects this second offer, she will “go home” without buying anything, and both firms will get a profit of zero in this round.
+    </p>
+    <p>
+        <u>IMPORTANT:</u> <strong>Your competitor will change randomly each round</strong>. At the beginning of each new round, you will be paired with another randomly selected participant in the lab.
     </p>
 </div>
 
