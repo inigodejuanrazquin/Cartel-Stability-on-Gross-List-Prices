@@ -1,0 +1,67 @@
+{{ block title }}
+
+    <title>Chat room</title>
+
+    <link rel="stylesheet" type="text/css" href="{{ static 'chat.css' }}" />
+
+{{ endblock }}
+
+{{ block content }}
+
+<div class="modal-dialog modal-dialog-scrollable">
+    <div class="modal-content">
+
+        <div class="modal-header">
+            <h1 class="modal-title">Chat room</h1>
+        </div>
+
+        <div class="modal-body bg-light border-bottom" style="height: 400px">
+            <div id="words"></div>
+        </div>
+
+        <div class="modal-body">
+            <div class="container-fluid">
+                <div class="row">
+                    <div class="col-9">
+                        <input type="text" class="form-control" id="talkwords">
+                    </div>   
+                    <div class="col">
+                        <input type="button" value="Send" class="btn btn-primary" id="talksub" onclick="sendMessage()">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script>
+
+    function sendMessage(){
+        let text = document.getElementById("talkwords")
+        if (text.value == ""){
+            alert("Your message cannot be empty!");
+        }
+        else{
+            liveSend({"id_sender": js_vars.my_id, "text": text.value});
+            text.value = ""
+        }
+    }
+
+    function liveRecv(data){
+        let Words = document.getElementById("words")
+        let str = ""
+        if (data.id_sender == js_vars.my_id){
+            str = "<div class=\"text-start\">You</div>" + "<div class=\"atalk\"><span>" + data.text + "</span></div>";
+        }
+        else{
+            str = "<div class=\"text-end\">Your competitor</div>" + "<div class=\"btalk\"><span>" + data.text + "</span></div>";
+        }
+        Words.innerHTML = Words.innerHTML + str;
+    }
+
+</script>
+
+{{ endblock }}
+
+

@@ -1,0 +1,52 @@
+body {
+    background-color: white;
+}
+h2 {
+    font-size: 24px;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 1em;
+}
+h3 {
+    font-size: 20px;
+    text-align: center;
+    margin-bottom: 1em;
+}
+div.section {
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+    border-radius: 20px;
+}
+div.section p {
+    text-align: left;
+    font-size: 16px;
+    text-indent: 2em;
+}
+div.section p.newsection {
+    text-indent: 0em;
+}
+div.section p.formula {
+    text-indent: 0em;
+    text-align: center;
+}
+div.section table {
+    border: 1px solid black;
+    text-align: center;
+    border-collapse: separate;
+    border-spacing: 10px 30px;
+    width: 100%;
+    margin-bottom: 20px;
+}
+div.section img {
+    width: 100%;
+    text-align: center;
+    text-indent: 0em;
+    margin-bottom: 20px;
+}
+div.next {
+    text-align: center;
+}
+div.strongsection {
+    background-color: rgba(255, 255, 0, 0.1);
+}

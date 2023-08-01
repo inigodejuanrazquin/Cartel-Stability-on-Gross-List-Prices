@@ -1,0 +1,69 @@
+{{ block title }}
+    <title>Announcement</title>
+    <link rel="stylesheet" type="text/css" href="{{ static 'intro.css' }}" />
+{{ endblock }}
+
+{{ block content }}
+    {{ if player.round_number == start_part_2 }}
+        {{ if session.config.fixed_partner == 1 or session.config.allow_chat == 1 }}
+            <h1>Change in conditions</h1>
+        {{ endif }}
+        {{ if session.config.fixed_partner == 1 }}
+            <div class="section">
+                <p class="newsection">In the second part of the game, you will compete with the <strong>same participant for several rounds</strong>. When one round finishes, the probability of having the same competitor in the next round is 5 out of 6 (83.3%).</p>
+                <p>The computer will <strong>draw a fair die</strong> at the end of each round (just after the profits are realized):</p>
+                <ul>
+                    <li>If a 1, 2, 3, 4 or 5 is drawn, the couple will “remain”: you will compete with the same participant in the next round. </li>
+                    <li>If a 6 is drawn, the couple will "dissolve": you will be randomly assigned to another competitor next round.</li>
+                </ul>
+                <p>At the end of each round <strong>you will be informed</strong> whether your competitor will change or stays the same. </p>
+            </div>
+        {{ endif }}
+        {{ if session.config.allow_chat == 1 }}
+            <div class="section">
+                <p class="newsection">Now you have the option to communicate with the other firm via an online chatbox. This chatbox will be open for 1 minute to begin with. After that time passes, the chatbox will close automatically. Communicating or not is optional.</p>
+                <p>You are free to discuss any aspects of the game, with the following exceptions:</p>
+                <ol type="i">
+                    <li>you may <strong>not</strong> reveal your name or any other queue that can help identify you <em>in any way</em>.</li>
+                    <li>you may <strong>not</strong> discuss side payments outside the laboratory.</li>
+                    <li>you may <strong>not</strong> engage in inappropriate language (including such shorthand as "WTF").</li>
+                </ol>
+                <p>If you do, you will be excused and you will not be paid.</p>
+                <p>Once you click "Next", the 1 minute countdown of the chatbox will commence.</p>
+            </div>
+        {{ endif }}
+    {{ endif }}
+
+    <h1>Partner information</h1>
+
+    {{ if player.round_number == 1 or player.round_number == start_part_2}}
+        <p>You are randomly matched with a competitor.</p>
+    {{ elif player.round_number < start_part_2 }}
+        {{ if partner_changed }}
+            <p>Your competitor will randomly <strong>change</strong> for the upcoming round. (A randomly selected participant in the lab)</p>
+        {{ else }}
+            <p>Your competitor remains the <strong>same</strong> as in previous round.</p>
+        {{ endif }}
+    {{ else }}
+        {{ if session.config.fixed_partner == 1 }}
+            {{ if partner_changed }}
+                <p>A 6 has been drawn!</p>
+                <p>Your competitor will randomly <strong>change</strong> for the upcoming round. (A randomly selected participant in the lab)</p>
+                <img src="{{ static 'img_dice.png' }}">
+            {{ else }}
+                <p>A non-6 number has been drawn.</p>
+                <p>Your competitor remains the <strong>same</strong> as in previous round.</p>
+            {{ endif }}
+        {{ else }}
+            {{ if partner_changed }}
+                <p>Your competitor will randomly <strong>change</strong> for the upcoming round. (A randomly selected participant in the lab)</p>
+            {{ else }}
+                <p>Your competitor remains the <strong>same</strong> as in previous round.</p>
+            {{ endif }}
+        {{ endif }}
+    {{ endif }}
+
+    {{ next_button }}
+{{ endblock }}
+
+

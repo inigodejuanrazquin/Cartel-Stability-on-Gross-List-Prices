@@ -1,0 +1,21 @@
+.atalk{
+    margin:10px; 
+ }
+.atalk span{
+    display: inline-block;
+    background: #007bff;
+    border-radius: 10px;
+    color: white;
+    padding: 5px 10px;
+}
+.btalk{
+    margin: 10px;
+    text-align: right;
+}
+.btalk span{
+    display: inline-block;
+    background: #6c757d;
+    border-radius: 10px;
+    color: white;
+    padding: 5px 10px;
+}

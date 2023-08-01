@@ -1,0 +1,51 @@
+{{ block title }}
+    <title>Stage 2</title>
+{{ endblock }}
+
+{{ block content }}
+
+    <h1>Stage 2</h1>
+
+    <p>The buyer has arrived in your store. Make the buyer an offer of discount.</p>
+
+    <table class="table table-striped">
+        <tr>
+            <td class="w-50">Your list price:</td>
+            <th class="w-50">{{ player.list_price }}</th>
+        </tr>
+        <tr>
+            <td>Choose a discount:</td>
+            <th>{{ form.discount }}</th>
+        </tr>
+        <tr>
+            <td>Final price:</td>
+            <th>
+                <span id="final_price"></span>
+            </th>
+        </tr>
+    </table>
+
+    <br>
+
+    {{ next_button }}
+
+<script>
+
+    var refreshVar
+
+    function calcPrice() {
+        discount = parseInt(document.getElementById("id_discount").value);
+        if (isNaN(discount) || (discount < 0) || (discount > js_vars.list_price) ) {
+            document.getElementById("final_price").innerText = String(js_vars.list_price) + " (Invalid discount ignored)";
+        }
+        else {
+            document.getElementById("final_price").innerText = js_vars.list_price - discount;
+        }
+    }
+
+    window.onload = function() {
+        refreshVar = setInterval(calcPrice, 1000);
+    };
+
+</script>
+{{ endblock }}

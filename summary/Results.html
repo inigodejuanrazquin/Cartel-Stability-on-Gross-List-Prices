@@ -1,0 +1,27 @@
+{{ block title }}
+<title>Summary</title>
+{{ endblock }}
+
+{{ block content }}
+
+    <h1>Payment summary</h1>
+
+    <br>
+
+    <table class="table table-striped">
+        <tr>
+            <td>Your average profit in all rounds:</td>
+            <th>{{ participant.payoff }}</th>
+        </tr>
+        <tr>
+            <td>Your show-up fee:</td>
+            <th>{{ session.config.participation_fee }}</th>
+        </tr>
+        <tr>
+            <th>Your total payment:</th>
+            <th>{{ participant.payoff_plus_participation_fee }}</th>
+        </tr>
+    </table>
+{{ endblock }}
+
+

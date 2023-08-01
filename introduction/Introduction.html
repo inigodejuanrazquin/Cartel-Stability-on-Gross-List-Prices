@@ -1,0 +1,163 @@
+{{ block title }}
+
+<title>
+    Introduction
+</title>
+
+<link rel="stylesheet" type="text/css" href="{{ static 'intro.css' }}" />
+
+{{ endblock }}
+
+{{ block content }}
+
+<h2>
+    EXPERIMENT INSTRUCTIONS
+</h2>
+
+<h3>Intro I</h3>
+
+<div class="section">
+    <p class="newsection">
+        Thank you for participating in this study.
+    </p>
+    <p>
+        Assume you are a manager or CEO of a firm. In this study you will be asked to make pricing decisions for the company you lead.  Your goal is simple: maximize the profit of your firm.
+    </p>
+    <p>
+        <strong>The payment you will get at the end of the experiment will depend on the profit your firm makes</strong>.
+    </p>
+    <p>
+        The game is composed of multiple short rounds. In each short round, you will compete against another firm (i.e. another participant in this lab room). At the end of the experiment, on top of the show up fee of $10, <strong>you will be paid the average profit you make in each short-round</strong>.
+    </p>
+    <p>
+        *Note, <em>you</em> and <em>your firm</em> are one single entity throughout this experiment. You can see yourself as being <em>both</em> the owner and the CEO/manager of the firm. 
+    </p>
+</div>
+
+<h3>Intro II</h3>
+
+<div class="section">
+    <p class="newsection">
+        As mentioned earlier, this study is divided into several short rounds. The structure of each short round is always the same:
+    </p>
+    <p>
+        You (your firm) will compete against another participant (their firm) in a duopoly market. There is <strong>only one buyer</strong> in this market, who seeks to purchase <strong>one single good</strong>. You will compete against the other firm in the market to sell that single good to the buyer.
+    </p>
+    <p>
+        Assume that your firm has already produced this good, and therefore the cost of selling this good is zero. That is, if you sell this good at a price of $10, your net profit will be the following:
+    </p>
+    <p class="formula">
+        Profit = Revenue - cost = $10 - 0 = $10
+    </p>
+    <p>
+        This is the same for all firms. That is, all firms have a zero cost of selling this good.
+    </p>
+    <p>
+        Thus, <em>if you achieve to sell the good to the buyer</em>, your profit will be equal to the selling price. 
+    </p>
+</div>
+
+<div class="section">
+    <p class="newsection">
+        The buyer's purchasing decision depends on different factors:
+    </p>
+    <ol type="i">
+        <li>the buyer's value from the good</li>
+        <li>price offered by your firm</li>
+        <li>price offered by your competitor's firm</li>
+    </ol>
+    <p>
+        Buyer's value from the good is random, and distributed according to the discrete uniform distribution between 0 and 100. That is, buyer's value from the good can go from a minimum of 0, up to a maximum of 100, taking only whole numbers. 
+    </p>
+    <p class="formula">
+        0, 1, 2, 3, …, 98, 99, 100. 
+    </p>
+    <p>
+        Uniform means that <strong>every number is equally likely</strong>. Each number or value has a likelihood of 1/100 or 1% of “happening”. (Technically, this probability is 1/101, because 0 is inclusive. However, for simplicity purposes, assume is 1/100, which is a good approximation).
+    </p>
+</div>
+
+<h3>Intro III</h3>
+
+<div class="section">
+    <p class="newsection">
+        Each round the value of the buyer will be "redrawn". Imagine the buyer's value each round is determined by drawing a number from a bingo ball. The bingo ball contains 101 numbers:
+    </p>
+    <p class="formula">
+        0, 1, 2, 3, …, 98, 99, 100. 
+    </p>
+    <p>
+        In each round, we randomly draw a ball from the bingo ball, and that is the buyer's value from the good. 
+    </p>
+    <p>
+        For the next round, we <em>first return the formerly drawn number back to the bingo ball</em>, and we draw another number. That is, the draw of each round is <strong>independent</strong>.
+    </p>
+    <p>
+        Notice that <em>the actual value-number is unknown to the firms</em>. You only know the probability distribution, but the actual value remains private information of the buyer. 
+    </p>
+</div>
+
+<h3>Intro IV</h3>
+
+<div class="section">
+    <p class="newsection">
+        The buyer's behaviour will be programmed by the computer in this study. The buyer (i.e., the computer program) will follow a simple “heuristic rule” when making purchasing decisions.
+    </p>
+    <ul>
+        <li><strong>Buy</strong> the good if her value is <em>above or equal</em> to the offered price.</li>
+        <li><strong>Don't buy</strong> if her value is <em>below</em> the offered price.</li>
+    </ul>
+    <p>
+        This makes intuitive sense. A buyer will only purchase a good if the satisfaction or utility derived from that good is greater than its cost/price. In this case we assume that when indifferent (value = price), the buyer will buy the good.
+    </p>
+</div>
+
+<h3>Intro V</h3>
+
+<div class="section">
+    <p class="newsection">
+        The firm's competitive environment is as follows <strong>in each round</strong>. 
+    </p>
+    <p>
+        <strong>Stage 1</strong> In stage 1, each firm will decide simultaneously on a <strong><em>list price</em></strong> for the good. Once both firms submit their price, they will be made publicly available. That is, your list price choice will be seen by both the competitor firm and the buyer. 
+    </p>
+    <p>
+        <strong>Stage 2</strong> In stage 2, the buyer will go to the firms' physical stores to engage in a face-to-face negotiation. The goal of the negotiation is to agree on a discount and a final net price. 
+    </p>
+    <p class="formula">
+        Net Price = List Price - Discount
+    </p>
+    <p>
+        The buyer cannot visit both firms at the same time, so she will do this sequentially. How will the buyer decide which firm's store to visit first? The buyer, upon observing both list prices offered in Stage 1, <strong>she will visit first the firm offering the lower price</strong>. 
+    </p>
+</div>
+
+<h3>Intro VI</h3>
+
+<div class="section">
+    <p class="newsection">
+        When the buyer goes to the first firm, the firm will make her a <em>take it or leave it</em> (TIOLI) offer. The firm will offer a discount off the list price, leading to a final net price. 
+    </p>
+    <p>
+        The buyer will decide to either accept or reject that offer according to the simple rule:
+    </p>
+    <p class="formula">
+        If value &ge; net price &rarr; accept<br>
+        If value &lt; net price &rarr; reject
+    </p>
+    <p>
+        If the buyer accepts the offer, the transaction takes place, and the first firm will receive a profit equal to the net price. 
+    </p>
+    <p>
+        If the buyer rejects the offer, she will visit the store of the second firm (the one who offered the higher list price). The same thing will happen in the second firm's store. The firm will make her a <em>take it or leave it</em> (TIOLI), which the buyer can accept or reject. 
+    </p>
+    <p>
+        If the buyer also rejects this second offer, she will “go home” without buying anything, and both firms will get a profit of zero in this round.
+    </p>
+</div>
+
+<div class="next">
+    {{ next_button }}
+</div>
+
+{{ endblock }}

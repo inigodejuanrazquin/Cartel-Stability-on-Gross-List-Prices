@@ -1,0 +1,19 @@
+{{ block title }}
+    <title>Results</title>
+{{ endblock }}
+
+{{ block content }}
+
+    <h1>Results</h1>
+
+    <table class="table">
+        <tr>
+            <td>Your profit in Round {{player.round_number}} is:</td>
+            <th>{{ player.payoff }}</th>
+        </tr>
+    </table>
+
+    {{ next_button }}
+{{ endblock }}
+
+
