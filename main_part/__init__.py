@@ -34,7 +34,7 @@ class Group(BaseGroup):
 
 class Player(BasePlayer):
 
-    list_price = models.IntegerField(min=C.PRICE_MIN, max=C.PRICE_MAX, label="Choose a list price. (Enter a whole number from " + str(C.PRICE_MIN) + " to " + str(C.PRICE_MAX) + ")")
+    list_price = models.IntegerField(min=C.PRICE_MIN, max=C.PRICE_MAX, label="Choose an initial price. (Enter a whole number from " + str(C.PRICE_MIN) + " to " + str(C.PRICE_MAX) + ")")
     discount = models.IntegerField(min=C.PRICE_MIN)
 
 def discount_max(player):

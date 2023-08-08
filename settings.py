@@ -37,7 +37,7 @@ ROOMS = [
         name='econlab',
         display_name='Experimental Economics Lab',
         participant_label_file='rooms/econlab_participant.txt',
-        #use_secure_urls=True
+        use_secure_urls=True,
     ),
 ]
 
@@ -57,6 +57,6 @@ DEMO_PAGE_INTRO_HTML = """ """
 
 SECRET_KEY = "6872091911674"
 
-DEBUG = True
+DEBUG = False
 
 AUTH_LEVEL = "STUDY"
