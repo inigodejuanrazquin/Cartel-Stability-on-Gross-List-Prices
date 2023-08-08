@@ -21,7 +21,11 @@
         {{ endif }}
         {{ if session.config.allow_chat == 1 }}
             <div class="section">
-                <p class="newsection">Now you have the option to communicate with the other firm via an online chatbox. This chatbox will be open for 1 minute to begin with. After that time passes, the chatbox will close automatically. Communicating or not is optional.</p>
+                {{ if session.config.fixed_partner == 1 }}
+                <p class="newsection">Now you have the option to communicate with the other firm via an online chatbox. This chatbox will be open for 1 minute. The chatbox time is restricted to 30 seconds after 3 rounds playing with the same competitor. After that time passes, the chatbox will close automatically. Communicating or not is optional.</p>
+                {{ else }}
+                <p class="newsection">Now you have the option to communicate with the other firm via an online chatbox. This chatbox will be open for 1 minute. After that time passes, the chatbox will close automatically. Communicating or not is optional.</p>
+                {{ endif }}
                 <p>You are free to discuss any aspects of the game, with the following exceptions:</p>
                 <ol type="i">
                     <li>you may <strong>not</strong> reveal your name or any other queue that can help identify you <em>in any way</em>.</li>
@@ -42,7 +46,7 @@
         {{ if partner_changed }}
             <p>Your competitor will randomly <strong>change</strong> for the upcoming round. (A randomly selected participant in the lab)</p>
         {{ else }}
-            <p>Your competitor remains the <strong>same</strong> as in previous round.</p>
+            <p>Your competitor remains the <strong>same</strong> as in the previous round.</p>
         {{ endif }}
     {{ else }}
         {{ if session.config.fixed_partner == 1 }}
@@ -52,13 +56,13 @@
                 <img src="{{ static 'img_dice.png' }}">
             {{ else }}
                 <p>A non-6 number has been drawn.</p>
-                <p>Your competitor remains the <strong>same</strong> as in previous round.</p>
+                <p>Your competitor remains the <strong>same</strong> as in the previous round.</p>
             {{ endif }}
         {{ else }}
             {{ if partner_changed }}
                 <p>Your competitor will randomly <strong>change</strong> for the upcoming round. (A randomly selected participant in the lab)</p>
             {{ else }}
-                <p>Your competitor remains the <strong>same</strong> as in previous round.</p>
+                <p>Your competitor remains the <strong>same</strong> as in the previous round.</p>
             {{ endif }}
         {{ endif }}
     {{ endif }}

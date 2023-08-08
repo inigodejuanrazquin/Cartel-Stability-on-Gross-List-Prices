@@ -1,0 +1,75 @@
+{{ block title }}
+    <title>Exit questionnaire</title>
+    <link rel="stylesheet" type="text/css" href="{{ static 'survey.css' }}" />
+{{ endblock }}
+
+{{ block content }}
+
+    <h1>Exit Questionnaire</h1>
+    <br>
+    <p style="font-size: 20px;">Now we would like to ask you a few questions about your perception of the experiment.</p>
+    <br>
+
+    <div class="question">
+        <p>Q1</p>
+        <div class="subquestion">
+            <p>{{ form.q1a.label }}</p>
+            {{ form.q1a }}
+        </div>
+        <div class="subquestion">
+            <p>{{ form.q1b.label }}</p>
+            {{ form.q1b }}
+        </div>
+        <p>Q2</p>
+        <div class="subquestion">
+            <p>{{ form.q2.label }}</p>
+            {{ form.q2 }}
+        </div>
+        <p>Q3</p>
+        <div class="subquestion">
+            <p>{{ form.q3.label }}</p>
+            {{ form.q3 }}
+        </div>
+        <p>Q4</p>
+        <div class="subquestion">
+            <p>{{ form.q4.label }}</p>
+            <table>
+                {{ for choice in form.q4 }}
+                <tr>
+                    <td>{{ choice }}</td>
+                    <td>{{ choice.label }}</td>
+                </tr>
+                {{ endfor }}
+            </table>
+        </div>
+        <p>Q5</p>
+        <div class="subquestion">
+            <p>{{ form.q5.label }}</p>
+            <table>
+                {{ for choice in form.q5 }}
+                <tr>
+                    <td>{{ choice }}</td>
+                    <td>{{ choice.label }}</td>
+                </tr>
+                {{ endfor }}
+            </table>
+        </div>
+        <p>Q6</p>
+        <div class="subquestion">
+            <p>{{ form.q6.label }}</p>
+            <table>
+                {{ for choice in form.q6 }}
+                <tr>
+                    <td>{{ choice }}</td>
+                    <td>{{ choice.label }}</td>
+                </tr>
+                {{ endfor }}
+            </table>
+        </div>
+    </div>
+
+    <div class="next">
+        {{ next_button }}
+    </div>
+    
+{{ endblock }}

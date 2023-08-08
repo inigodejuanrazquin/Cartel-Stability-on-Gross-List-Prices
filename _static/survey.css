@@ -1,0 +1,29 @@
+div.question {
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+    border-radius: 20px;
+}
+div.question>p {
+    text-align: left;
+    font-size: 20px;
+    color: brown;
+    border-bottom: 1px dashed grey;
+}
+div.question table {
+    border-collapse: separate;
+    border-spacing: 0 10px;
+}
+div.subquestion {
+    padding: 20px;
+    margin-bottom: 20px;
+    /* border-top: 1px dashed grey; */
+}
+div.subquestion p {
+    text-align: left;
+    font-size: 18px;
+    color: black;
+}
+div.next {
+    text-align: center;
+}

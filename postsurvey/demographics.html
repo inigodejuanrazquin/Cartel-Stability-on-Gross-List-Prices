@@ -1,0 +1,91 @@
+{{ block title }}
+    <title>Exit questionnaire</title>
+    <link rel="stylesheet" type="text/css" href="{{ static 'survey.css' }}" />
+{{ endblock }}
+{{ block content }}
+
+    <h1>Exit Questionnaire</h1>
+    <br>
+    <p style="font-size: 20px;">To finalize, we would like to ask a few demographic questions.</p>
+    <br>
+
+    <div class="question">
+        <p>1</p>
+        <div class="subquestion">
+            <p>{{ form.demo1.label }}</p>
+            <table>
+                {{ for choice in form.demo1 }}
+                <tr>
+                    <td>{{ choice }}</td>
+                    <td>{{ choice.label }}</td>
+                </tr>
+                {{ endfor }}
+            </table>
+        </div>
+        <p>2</p>
+        <div class="subquestion">
+            <p>{{ form.demo2.label }}</p>
+            <table>
+                {{ for choice in form.demo2 }}
+                <tr>
+                    <td>{{ choice }}</td>
+                    {{ if forloop.counter == 1 }}
+                        <td><div style="display: inline-block;">{{ choice.label }}</div><div style="display: inline-block;">{{ form.demo2_tb }}</div></td>
+                    {{ else }}
+                        <td>{{ choice.label }}</td>
+                    {{ endif }}
+                </tr>
+                {{ endfor }}
+            </table>
+        </div>
+        <p>3</p>
+        <div class="subquestion">
+            <p>{{ form.demo3.label }}</p>
+            <table>
+                {{ for choice in form.demo3 }}
+                <tr>
+                    <td>{{ choice }}</td>
+                    {{ if forloop.counter == 7 }}
+                        <td><div style="display: inline-block;">{{ choice.label }}</div><div style="display: inline-block;">{{ form.demo3_tb }}</div></td>
+                    {{ else }}
+                        <td>{{ choice.label }}</td>
+                    {{ endif }}
+                </tr>
+                {{ endfor }}
+            </table>
+        </div>
+        <p>4</p>
+        <div class="subquestion">
+            <p>{{ form.demo4.label }}</p>
+            <table>
+                {{ for choice in form.demo4 }}
+                <tr>
+                    <td>{{ choice }}</td>
+                    {{ if forloop.counter == 1 }}
+                        <td><div style="display: inline-block;">{{ choice.label }}</div><div style="display: inline-block;">{{ form.demo4_tb }}</div></td>
+                    {{ else }}
+                        <td>{{ choice.label }}</td>
+                    {{ endif }}
+                </tr>
+                {{ endfor }}
+            </table>
+        </div>
+        <p>5</p>
+        <div class="subquestion">
+            <p>{{ form.demo5.label }}</p>
+            <table>
+                {{ for choice in form.demo5 }}
+                <tr>
+                    <td>{{ choice }}</td>
+                    <td>{{ choice.label }}</td>
+                </tr>
+                {{ endfor }}
+            </table>
+        </div>
+    </div>
+
+    <div class="next">
+        {{ next_button }}
+    </div>
+
+{{ endblock }}

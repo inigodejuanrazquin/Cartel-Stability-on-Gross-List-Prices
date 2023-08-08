@@ -23,4 +23,10 @@ class Player(BasePlayer):
 class Introduction(Page):
     pass
 
-page_sequence = [Introduction]
+class Example(Page):
+    pass
+
+class Warning(Page):
+    pass
+
+page_sequence = [Introduction, Example, Warning]

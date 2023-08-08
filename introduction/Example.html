@@ -1,0 +1,91 @@
+{{ block title }}
+
+<title>
+    Introduction
+</title>
+
+<link rel="stylesheet" type="text/css" href="{{ static 'intro.css' }}" />
+
+{{ endblock }}
+
+{{ block content }}
+
+<h2>
+    EXPERIMENT INSTRUCTIONS
+</h2>
+
+<h3>Example</h3>
+
+<div class="section">
+    <p class="newsection">
+        Imagine we are in round #1.
+    </p>
+    <p>
+        The buyer's value is randomly drawn to be v = 90 (the bingo ball contains all whole numbers from 0 to 160).
+    </p>
+    <p>
+        Of course, <strong>this number will be unobserved</strong> in the experiment (as it is in reality). But for illustration purposes, we reveal this value in the example. 
+    </p>
+    <p class="newsection">
+        In Stage 1, Firm A and Firm B make their respective list price choices:
+    </p>
+    <ul>
+        <li>Firm A: List price = $120</li>
+        <li>Firm B: List price = $110</li>
+    </ul>
+    <p>
+        These prices are made publicly available to both firms and buyer. As Firm B's price is lower, the buyer will visit Firm B first.
+    </p>
+    <p class="newsection">
+        Buyer's "visit order":
+    </p>
+    <ul>
+        <li>1st visit: Firm B</li>
+        <li>2nd visit: Firm A</li>
+    </ul>
+</div>
+
+<div class="section">
+    <p class="newsection">
+        Buyer goes to Firm B. (Remember that at this stage, Firm B does <strong>not</strong> know that the buyer's value is v = 90.)
+    </p>
+    <p>
+        Firm B offers Discount = $10
+    </p>
+    <p>
+        <strong>Net price</strong> = List price - Discount = $110 - $10 = <strong>$100</strong>
+    </p>
+    <p>
+        Net price ($100) > buyer's value ($90) <strong>&#8594; buyer will <u>reject</u> the offer</strong>
+    </p>
+    <p>
+        Firm B makes <strong>profit = $0</strong> in this round. 
+    </p>
+</div>
+
+<div class="section">
+    <p class="newsection">
+        Buyer goes to Firm A now. (Firm A also does <strong>not</strong> know that the buyer's value is v = $90.)
+    </p>
+    <p>
+        Firm A offers Discount = $35
+    </p>
+    <p>
+        <strong>Net price</strong> = List price - Discount = $120 - $35 = <strong>$85</strong>
+    </p>
+    <p>
+        Net price ($85) < buyer's value ($90) <strong>&#8594; buyer will <u>accept</u> the offer</strong>
+    </p>
+    <p>
+        Firm A makes <strong>profit = $85</strong> in this round.
+    </p>
+    <p class="newsection">
+        Remember: <strong>Your payment</strong> for this experiment will be the <strong><em>average profit</em></strong> you make throughout all rounds. 
+    </p>
+</div>
+
+<div class="next">
+    {{ next_button }}
+</div>
+
+{{ endblock }}

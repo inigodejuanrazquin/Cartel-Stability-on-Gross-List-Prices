@@ -6,6 +6,11 @@ SESSION_CONFIGS = [
         app_sequence = ["introduction", "main_part", "summary"],
         num_demo_participants = 2,
     ),
+    dict(
+        name = "test_survey",
+        app_sequence = ["postsurvey"],
+        num_demo_participants = 1,
+    )
 ]
 
 # if you set a property in SESSION_CONFIG_DEFAULTS, it will be inherited by all configs
@@ -17,11 +22,11 @@ SESSION_CONFIG_DEFAULTS = dict(
     real_world_currency_per_point = 1.00,
     participation_fee = 10,
     doc = "",
-    num_rounds_part_1 = 3,
-    allow_chat = True,
-    num_rounds_part_2 = 10,
-    fixed_partner = True,
-    num_rounds_fixed_list = "5, 10, 2, 10, 3, 8, 9"
+    num_rounds_part_1 = 3, # Block 1 number of rounds
+    allow_chat = True, # Allow communication in Block 2
+    num_rounds_part_2 = 10, # Block 2 number of rounds if not fixed partner
+    fixed_partner = True, # Fixed partner in Block 2
+    num_rounds_fixed_list = "5, 10, 2, 10, 3, 8, 9" # Number of rounds for each partner in Block 2 if fixed partner
 )
 
 PARTICIPANT_FIELDS = []
@@ -52,6 +57,6 @@ DEMO_PAGE_INTRO_HTML = """ """
 
 SECRET_KEY = "6872091911674"
 
-DEBUG = False
+DEBUG = True
 
 AUTH_LEVEL = "STUDY"

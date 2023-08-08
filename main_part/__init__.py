@@ -30,10 +30,11 @@ class Group(BaseGroup):
     buyer_value = models.IntegerField()
     id_first_visit = models.IntegerField()
     id_winner = models.IntegerField(initial=0)
+    num_chat_leave = models.IntegerField(initial=0)
 
 class Player(BasePlayer):
 
-    list_price = models.IntegerField(min=C.PRICE_MIN, max=C.PRICE_MAX, label="Choose a list price. (Enter a whole number from" + str(C.PRICE_MIN) + " to " + str(C.PRICE_MAX) + ")")
+    list_price = models.IntegerField(min=C.PRICE_MIN, max=C.PRICE_MAX, label="Choose a list price. (Enter a whole number from " + str(C.PRICE_MIN) + " to " + str(C.PRICE_MAX) + ")")
     discount = models.IntegerField(min=C.PRICE_MIN)
 
 def discount_max(player):
@@ -147,11 +148,28 @@ class Chat(Page):
             return 0
     
     def live_method(player, data):
-        return {
-            0: {
-                "id_sender": data["id_sender"],
-                "text": data["text"],
-            }
+        if data["leave_request"]:
+            player.group.num_chat_leave += 1
+            n_leave = player.group.num_chat_leave
+            if (n_leave == 1):
+                return {
+                    p.id_in_group: {
+                        "num_leave": n_leave,
+                    } for p in player.get_others_in_group()
+                }
+            elif (n_leave == 2):
+                return {
+                    0: {
+                        "num_leave": n_leave,
+                    }
+                }
+        else:
+            return {
+                0: {
+                    "num_leave": 0,
+                    "id_sender": data["id_sender"],
+                    "text": data["text"],
+                }
         }
     
     def js_vars(player):
@@ -336,7 +354,7 @@ class ChooseDiscount1(Page):
 
 class AfterVisit1(WaitPage):
 
-    body_text = "The buyer is visiting the other store. Please wait."
+    body_text = "The buyer is visiting your competitor's store. Please wait."
 
     def is_displayed(player):
         sc = player.session.config
