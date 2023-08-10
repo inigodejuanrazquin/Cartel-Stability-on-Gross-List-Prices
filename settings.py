@@ -37,7 +37,7 @@ ROOMS = [
         name='econlab',
         display_name='Experimental Economics Lab',
         participant_label_file='rooms/econlab_participant.txt',
-        use_secure_urls=True,
+
     ),
 ]
 
