@@ -22,7 +22,7 @@ class Group(BaseGroup):
 
 class Player(BasePlayer):
     q1a = models.LongStringField(
-        label = Markup("(a) Please explain how you were making your choices of the <em>initial price</em> (first choice)."),
+        label = Markup("(a) Please explain how you were making your choices of the <em>list price</em> (first choice)."),
     )
     q1b = models.LongStringField(
         label = Markup("(b) Please explain how you were making your choices of the <em>discount</em> (when you had a chance to make it)."),
@@ -82,7 +82,7 @@ class Player(BasePlayer):
     )
     demo2 = models.StringField(
         choices = [
-            "",
+            "Your answer:",
             "Prefer not to answer",
         ],
         label = Markup("What is your country of birth?"),
@@ -108,7 +108,7 @@ class Player(BasePlayer):
     demo3_tb = models.StringField(blank=True)
     demo4 = models.StringField(
         choices = [
-            "",
+            "Your answer:",
             "Prefer not to answer",
         ],
         label = Markup("What degree/program are you currently enrolled in at university? (i.e., degree and major)"),
