@@ -22,7 +22,7 @@ class Group(BaseGroup):
 
 class Player(BasePlayer):
     q1a = models.LongStringField(
-        label = Markup("(a) Please explain how you were making your choices of the <em>list price</em> (first choice)."),
+        label = Markup("(a) Please explain how you were making your choices of the <em>initial price</em> (first choice)."),
     )
     q1b = models.LongStringField(
         label = Markup("(b) Please explain how you were making your choices of the <em>discount</em> (when you had a chance to make it)."),
