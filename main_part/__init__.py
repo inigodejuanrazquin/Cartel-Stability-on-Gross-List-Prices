@@ -7,6 +7,7 @@ Your app description
 
 
 class C(BaseConstants):
+
     NAME_IN_URL = "main"
     PLAYERS_PER_GROUP = 2
     NUM_ROUNDS = 60
@@ -14,12 +15,27 @@ class C(BaseConstants):
     PRICE_MAX = 160
     PRICE_MIN = 0
 
+    # part 2 timeout seconds is SECONDS_H if it is the first CUT_H rounds with the same participant
+    #                        is SECONDS_M if it is (CUT_H + 1) to CUT_M rounds with the same participant
+    #                        is SECONDS_L otherwise
+    # part 1 timeout seconds is SECONDS_H if it is the first CUT_CHANGE rounds
+    #                        is SECONDS_M otherwise
     SECONDS_H = 180
     SECONDS_M = 60
     SECONDS_L = 30
     CUT_H = 1
     CUT_M = 4
     CUT_CHANGE = 3
+
+    BUYER_VALUE_LIST = [
+        69, 145, 134, 61, 129, 92, 17, 124, 70, 123, 
+        24, 94, 133, 135, 56, 17, 76, 122, 57, 158, 
+        52, 92, 21, 5, 155, 48, 124, 137, 73, 118, 
+        35, 8, 6, 138, 9, 76, 81, 15, 21, 121, 
+        66, 159, 126, 117, 157, 13, 65, 155, 127, 76, 
+        112, 107, 50, 105, 97, 62, 135, 6, 97, 87, 
+        10, 74, 112, 55
+    ]
 
 class Subsession(BaseSubsession):
     pass
@@ -47,6 +63,7 @@ def creating_session(subsession):
     n1 = sc["num_rounds_part_1"]
     list_n2 = list(map(int, sc["num_rounds_fixed_list"].replace("", "").split(",")))
     
+    # random group
     if (not sc["fixed_partner"]):
         subsession.group_randomly()
     else:
@@ -58,9 +75,10 @@ def creating_session(subsession):
         else:
             subsession.group_like_round(round - 1)
 
+    # set buyer value
     groups = subsession.get_groups()
     for g in groups:
-        g.buyer_value = random.randint(C.PRICE_MIN, C.PRICE_MAX)
+        g.buyer_value = C.BUYER_VALUE_LIST[round - 1]
 
 # PAGES
 
@@ -106,7 +124,7 @@ class ChangePartnerInfo(Page):
         else:
             partner_changed = True
         return {
-            "partner_changed": partner_changed,
+            "partner_changed": partner_changed, # True if the partner is different from the previous round
             "start_part_1": 1,
             "start_part_2": sc["num_rounds_part_1"] + 1,
         }
@@ -148,6 +166,7 @@ class Chat(Page):
             return 0
     
     def live_method(player, data):
+        # proceed leave chat request
         if data["leave_request"]:
             player.group.num_chat_leave += 1
             n_leave = player.group.num_chat_leave
@@ -163,6 +182,7 @@ class Chat(Page):
                         "num_leave": n_leave,
                     }
                 }
+        # update chat message for both
         else:
             return {
                 0: {
@@ -229,7 +249,7 @@ class ChoosePrice(Page):
     
     def before_next_page(player, timeout_happened):
         if timeout_happened:
-            player.list_price = C.PRICE_MAX
+            player.list_price = C.PRICE_MAX # default price C.MAX
 
 class AfterChoosePrice(WaitPage):
     
@@ -350,7 +370,7 @@ class ChooseDiscount1(Page):
     
     def before_next_page(player, timeout_happened):
         if timeout_happened:
-            player.discount = C.PRICE_MIN
+            player.discount = C.PRICE_MIN # default discount C.MIN
 
 class AfterVisit1(WaitPage):
 
@@ -479,6 +499,7 @@ class Results(Page):
             n_max = n1 + sum(list_n2)
         else:
             n_max = n1 + n2
+        # calculate average payoff at the end of the last round
         if (round == n_max):
             player.participant.payoff /= n_max
 

@@ -3,7 +3,7 @@ from os import environ
 SESSION_CONFIGS = [
     dict(
         name = "Duopoly",
-        app_sequence = ["introduction", "main_part", "summary"],
+        app_sequence = ["introduction", "main_part", "postsurvey", "summary"],
         num_demo_participants = 2,
     ),
     dict(
@@ -37,7 +37,7 @@ ROOMS = [
         name='econlab',
         display_name='Experimental Economics Lab',
         participant_label_file='rooms/econlab_participant.txt',
-
+        #use_secure_urls=True
     ),
 ]
 
