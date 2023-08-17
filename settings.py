@@ -3,7 +3,7 @@ from os import environ
 SESSION_CONFIGS = [
     dict(
         name = "Duopoly",
-        app_sequence = ["introduction", "main_part", "postsurvey", "summary"],
+        app_sequence = ["introduction", "main_part", "postsurvey"],
         num_demo_participants = 2,
     ),
     dict(
