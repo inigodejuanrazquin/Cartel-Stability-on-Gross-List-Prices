@@ -1,5 +1,6 @@
 from otree.api import *
 import random
+import time
 
 doc = """
 Your app description
@@ -27,16 +28,6 @@ class C(BaseConstants):
     CUT_M = 4
     CUT_CHANGE = 3
 
-    BUYER_VALUE_LIST = [
-        69, 145, 134, 61, 129, 92, 17, 124, 70, 123, 
-        24, 94, 133, 135, 56, 17, 76, 122, 57, 158, 
-        52, 92, 21, 5, 155, 48, 124, 137, 73, 118, 
-        35, 8, 6, 138, 9, 76, 81, 15, 21, 121, 
-        66, 159, 126, 117, 157, 13, 65, 155, 127, 76, 
-        112, 107, 50, 105, 97, 62, 135, 6, 97, 87, 
-        10, 74, 112, 55
-    ]
-
 class Subsession(BaseSubsession):
     pass
 
@@ -55,6 +46,18 @@ class Player(BasePlayer):
 
 def discount_max(player):
     return player.list_price
+
+# for data input use
+class InputForm(ExtraModel):
+    subsession = models.Link(Subsession)
+    n = models.IntegerField()
+    val = models.IntegerField()
+
+# for chat history storage and output use
+class ChatHistory(ExtraModel):
+    player = models.Link(Player)
+    send_time = models.FloatField()
+    send_text = models.LongStringField()
 
 def creating_session(subsession):
 
@@ -76,9 +79,10 @@ def creating_session(subsession):
             subsession.group_like_round(round - 1)
 
     # set buyer value
+    value_list = read_csv("inputs/value.csv", InputForm) # import buyer value list
     groups = subsession.get_groups()
     for g in groups:
-        g.buyer_value = C.BUYER_VALUE_LIST[round - 1]
+        g.buyer_value = value_list[round - 1]["val"]
 
 # PAGES
 
@@ -184,6 +188,11 @@ class Chat(Page):
                 }
         # update chat message for both
         else:
+            ChatHistory.create(
+                player = player,
+                send_time = time.time(),
+                send_text = data["text"],
+            )
             return {
                 0: {
                     "num_leave": 0,
@@ -451,7 +460,7 @@ class ChooseDiscount2(Page):
     
     def before_next_page(player, timeout_happened):
         if timeout_happened:
-            player.discount = C.PRICE_MIN
+            player.discount = C.PRICE_MIN # default discount C.MIN
     
 class AfterVisit2(WaitPage):
 
@@ -504,3 +513,10 @@ class Results(Page):
             player.participant.payoff /= n_max
 
 page_sequence = [BeforeStart, ChangePartnerInfo, BeforeChat, Chat, ChoosePrice, AfterChoosePrice, PublicInfo, AfterPublicInfo, ChooseDiscount1, AfterVisit1, ChooseDiscount2, AfterVisit2, Results]
+
+def custom_export(players):
+    yield ["session.code", "participant.code", "subsession.round_number", "group.id_in_subsession", "player.id_in_group", "send_time", "send_text"]
+    for p in players:
+        chats = ChatHistory.filter(player=p)
+        for c in chats:
+            yield[p.session.code, p.participant.code, p.round_number, p.group.id_in_subsession, p.id_in_group, c.send_time, c.send_text]

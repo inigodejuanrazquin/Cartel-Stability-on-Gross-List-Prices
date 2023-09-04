@@ -3,8 +3,8 @@ from os import environ
 SESSION_CONFIGS = [
     dict(
         name = "Duopoly",
-        app_sequence = ["introduction", "main_part", "postsurvey"],
-        num_demo_participants = 2,
+        app_sequence = ["introduction", "main_part", "postsurvey", "summary"],
+        num_demo_participants = 4,
     ),
     dict(
         name = "test_survey",
@@ -22,7 +22,7 @@ SESSION_CONFIG_DEFAULTS = dict(
     real_world_currency_per_point = 1.00,
     participation_fee = 10,
     doc = "",
-    num_rounds_part_1 = 3, # Block 1 number of rounds
+    num_rounds_part_1 = 2, # Block 1 number of rounds
     allow_chat = True, # Allow communication in Block 2
     num_rounds_part_2 = 10, # Block 2 number of rounds if not fixed partner
     fixed_partner = True, # Fixed partner in Block 2
